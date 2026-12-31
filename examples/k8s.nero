@@ -59,9 +59,13 @@ fn service(app: str, env: str) -> Service {
     }
 }
 
+let target_env = env("K8S_TARGET_ENV", "all")
+
 for env in ["dev", "staging", "prod"] {
+  if target_env == "all" or env == target_env {
     let image = env("K8S_IMAGE", "nero-demo-web:1.0.0")
     let pull_policy = env("K8S_IMAGE_PULL_POLICY", "Never")
     emit deployment("web", env, image, pull_policy, replicas_for(env))
     emit service("web", env)
+  }
 }

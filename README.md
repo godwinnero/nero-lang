@@ -92,7 +92,7 @@ validated 6 Kubernetes documents against version 1.37 schemas
 
 ### diff: what changes between environments
 
-`examples/k8s.nero` generates a Deployment and a Service for dev, staging and prod from one loop. To see what differs between two of them:
+`examples/k8s.nero` generates a Deployment and a Service for dev, staging and prod from one loop. By default it emits all three environments; set `K8S_TARGET_ENV` to `dev`, `staging`, or `prod` to emit only one environment. This lets deployment tools select the environment independently from the Kubernetes context. To see what differs between two of them:
 
 ```
 $ ./nero diff examples/k8s.nero --by metadata.name web-staging web-prod
